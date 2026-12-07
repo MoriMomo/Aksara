@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "LUC3NTTHINGS — Handcrafted Furniture",
+    "description": "Handcrafted rattan and wood furniture, made to order in Indonesia. Customise rattan colour and fabric, order directly via WhatsApp."
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "custom": "Custom Order",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Handcrafted in Indonesia",
+    "title": "Handwoven rattan and ash furniture, made to your colours",
+    "subtitle": "Shaped by local artisans and finished to order in the rattan tone and fabric of your room",
+    "cta": "Explore the collection"
+  },
+  "home": {
+    "featuredEyebrow": "The Collection",
+    "featuredTitle": "Pieces for quiet, considered rooms",
+    "viewAll": "View all pieces",
+    "values": [
+      { "title": "Handcrafted", "body": "Every piece is woven, carved and finished by local artisans." },
+      { "title": "Made to order", "body": "Built for you once ordered — no mass production, no excess stock." },
+      { "title": "Your colours", "body": "Choose rattan tone and upholstery fabric to suit your space." }
+    ],
+    "craftEyebrow": "Craft",
+    "craftTitle": "Detail you can feel",
+    "craftBody": "Bound rattan joints, hand-wrapped seats, carved armrests and leather details. We design each piece around natural materials and the hands that shape them.",
+    "craftCta": "Our story",
+    "customEyebrow": "Custom Order",
+    "customTitle": "Make it yours",
+    "customBody": "Choose your rattan colour and upholstery fabric, or bring us your own idea. For cafés, hotels and studios we also take project orders.",
+    "customCta": "Start a custom order"
+  },
+  "shop": {
+    "title": "Shop",
+    "intro": "Each piece is made to order. Prices shown are retail starting prices; final price depends on the materials you choose.",
+    "priceFrom": "From",
+    "priceOnRequest": "Price on request",
+    "commercialNote": "Project or commercial order? Contact us via WhatsApp for project pricing.",
+    "view": "View"
+  },
+  "product": {
+    "back": "Back to shop",
+    "rattan": "Rattan colour",
+    "fabric": "Fabric",
+    "customOther": "Other (discuss via WhatsApp)",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "e.g. custom colour, size or fabric you have in mind",
+    "quantity": "Quantity",
+    "addToCart": "Add to cart",
+    "added": "Added to cart",
+    "askWhatsApp": "Ask via WhatsApp",
+    "specs": "Specifications",
+    "dimensions": "Dimensions",
+    "weight": "Weight",
+    "material": "Material",
+    "madeToOrder": "Made to order — production time and shipping cost are confirmed via WhatsApp.",
+    "more": "You may also like"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Estimated subtotal",
+    "subtotalNote": "Shipping and deposit (DP) are arranged with our team via WhatsApp.",
+    "remove": "Remove",
+    "checkout": "Checkout via WhatsApp",
+    "details": "Your details",
+    "name": "Full name",
+    "address": "Address",
+    "city": "City",
+    "note": "Note (optional)",
+    "send": "Send order via WhatsApp",
+    "back": "Back to cart"
+  },
+  "custom": {
+    "title": "Custom Order",
+    "intro": "Every piece can be tailored. Tell us what you need and our team will reply on WhatsApp with options, price and production time.",
+    "steps": [
+      { "title": "Tell us", "body": "Choose a piece, rattan colour and fabric — or describe your own idea." },
+      { "title": "We confirm", "body": "We reply via WhatsApp with price, deposit and production estimate." },
+      { "title": "We make it", "body": "Your piece is handcrafted and shipped to you." }
+    ],
+    "product": "Piece",
+    "productOther": "Something else / new design",
+    "quantity": "Quantity",
+    "details": "Describe your request",
+    "detailsPlaceholder": "Size, colours, fabric, intended space (home, café, hotel...)",
+    "submit": "Send request via WhatsApp"
+  },
+  "about": {
+    "title": "About",
+    "eyebrow": "Our story",
+    "lead": "LUC3NTTHINGS makes furniture that feels calm, warm and honest to its materials.",
+    "body": [
+      "We work with rattan, solid wood, leather and woven fabrics, shaping each piece by hand with local artisans in Indonesia.",
+      "Every design starts from how it will be used — a chair for long conversations, a stool that moves around the house, a counter for a busy café. We make each order individually, so it can be adjusted to your space, your colours and your fabric."
+    ],
+    "materialsTitle": "Materials",
+    "materials": [
+      { "title": "Rattan", "body": "Natural, light and strong, bound and woven by hand." },
+      { "title": "Solid wood", "body": "Ash and local timber, carved and finished to last." },
+      { "title": "Fabric & leather", "body": "Upholstery chosen with you, from bouclé to woven plaid." }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Questions about a piece, custom work or project orders? We usually reply within one working day.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "instagram": "Instagram",
+    "formTitle": "Send us a message",
+    "name": "Name",
+    "message": "Message",
+    "submit": "Send via WhatsApp"
+  },
+  "newsletter": {
+    "title": "Be the first to know",
+    "body": "New pieces and special offers, a few times a year.",
+    "placeholder": "Email address",
+    "submit": "Subscribe",
+    "thanks": "Thank you — please check your inbox to confirm.",
+    "unavailable": "Newsletter coming soon. Follow us on Instagram in the meantime."
+  },
+  "footer": {
+    "explore": "Explore",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "language": "Language"
+  },
+  "wa": {
+    "orderIntro": "Hi LUC3NTTHINGS, I would like to order:",
+    "customIntro": "Hi LUC3NTTHINGS, I would like a custom order:",
+    "contactIntro": "Hi LUC3NTTHINGS,",
+    "askIntro": "Hi LUC3NTTHINGS, I have a question about",
+    "rattan": "Rattan",
+    "fabric": "Fabric",
+    "qty": "Qty",
+    "notes": "Notes",
+    "subtotal": "Estimated subtotal",
+    "name": "Name",
+    "address": "Address",
+    "details": "Details",
+    "priceOnRequest": "price on request",
+    "closing": "Please let me know the shipping cost and deposit. Thank you!"
+  }
+}

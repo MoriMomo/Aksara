@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw unoptimized source photos (served from public/images/*.webp)
+Portfolio_Tania/

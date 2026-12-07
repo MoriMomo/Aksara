@@ -1,0 +1,69 @@
+import { notFound } from "next/navigation";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { site } from "@/content/site";
+import { ContactForm } from "@/components/ContactForm";
+
+export default async function ContactPage({
+  params,
+}: PageProps<"/[locale]/contact">) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  const dict = await getDictionary(locale);
+
+  return (
+    <div className="mx-auto max-w-5xl px-6 pb-24 pt-16 lg:px-10">
+      <p className="eyebrow">LUC3NTTHINGS</p>
+      <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
+        {dict.contact.title}
+      </h1>
+      <p className="mt-4 max-w-xl text-sm leading-relaxed text-taupe">
+        {dict.contact.intro}
+      </p>
+
+      <div className="mt-14 grid gap-16 md:grid-cols-12">
+        <div className="space-y-8 md:col-span-5">
+          <div>
+            <p className="eyebrow">{dict.contact.whatsapp}</p>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block font-serif text-2xl hover:text-clay"
+            >
+              {site.whatsappDisplay}
+            </a>
+          </div>
+          <div>
+            <p className="eyebrow">{dict.contact.email}</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-2 block font-serif text-2xl hover:text-clay"
+            >
+              {site.email}
+            </a>
+          </div>
+          <div>
+            <p className="eyebrow">{dict.contact.instagram}</p>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block font-serif text-2xl hover:text-clay"
+            >
+              @{site.instagram}
+            </a>
+          </div>
+        </div>
+
+        <div className="md:col-span-7">
+          <h2 className="font-serif text-2xl font-normal">{dict.contact.formTitle}</h2>
+          <div className="mt-6">
+            <ContactForm dict={dict} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

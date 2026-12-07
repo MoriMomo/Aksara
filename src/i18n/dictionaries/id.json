@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "LUC3NTTHINGS — Furnitur Buatan Tangan",
+    "description": "Furnitur rotan dan kayu buatan tangan, dibuat sesuai pesanan di Indonesia. Pilih warna rotan dan kain, pesan langsung via WhatsApp."
+  },
+  "nav": {
+    "home": "Beranda",
+    "shop": "Belanja",
+    "custom": "Pesanan Custom",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "cart": "Keranjang",
+    "menu": "Menu",
+    "close": "Tutup"
+  },
+  "hero": {
+    "eyebrow": "Buatan tangan di Indonesia",
+    "title": "Furnitur rotan dan kayu ash buatan tangan, sesuai warna ruang Anda",
+    "subtitle": "Dibentuk oleh pengrajin lokal dan dibuat sesuai pesanan dengan warna rotan serta kain pilihan Anda",
+    "cta": "Lihat koleksi"
+  },
+  "home": {
+    "featuredEyebrow": "Koleksi",
+    "featuredTitle": "Untuk ruang yang tenang dan bermakna",
+    "viewAll": "Lihat semua produk",
+    "values": [
+      { "title": "Buatan tangan", "body": "Setiap produk dianyam, diukir, dan difinishing oleh pengrajin lokal." },
+      { "title": "Dibuat sesuai pesanan", "body": "Diproduksi setelah Anda memesan — tanpa produksi massal, tanpa stok berlebih." },
+      { "title": "Warna pilihan Anda", "body": "Pilih warna rotan dan kain pelapis sesuai ruang Anda." }
+    ],
+    "craftEyebrow": "Kriya",
+    "craftTitle": "Detail yang terasa",
+    "craftBody": "Ikatan rotan, dudukan yang dililit tangan, sandaran tangan berukir, dan aksen kulit. Setiap desain berangkat dari material alami dan tangan yang membentuknya.",
+    "craftCta": "Cerita kami",
+    "customEyebrow": "Pesanan Custom",
+    "customTitle": "Sesuaikan untuk Anda",
+    "customBody": "Pilih warna rotan dan kain pelapis, atau bawa ide Anda sendiri. Kami juga menerima pesanan proyek untuk kafe, hotel, dan studio.",
+    "customCta": "Mulai pesanan custom"
+  },
+  "shop": {
+    "title": "Belanja",
+    "intro": "Setiap produk dibuat sesuai pesanan. Harga yang tercantum adalah harga ritel mulai dari; harga akhir tergantung material pilihan Anda.",
+    "priceFrom": "Mulai",
+    "priceOnRequest": "Harga via WhatsApp",
+    "commercialNote": "Pesanan proyek atau komersial? Hubungi kami via WhatsApp untuk harga proyek.",
+    "view": "Lihat"
+  },
+  "product": {
+    "back": "Kembali ke belanja",
+    "rattan": "Warna rotan",
+    "fabric": "Kain",
+    "customOther": "Lainnya (diskusi via WhatsApp)",
+    "notes": "Catatan (opsional)",
+    "notesPlaceholder": "mis. warna, ukuran, atau kain custom yang Anda inginkan",
+    "quantity": "Jumlah",
+    "addToCart": "Tambah ke keranjang",
+    "added": "Ditambahkan ke keranjang",
+    "askWhatsApp": "Tanya via WhatsApp",
+    "specs": "Spesifikasi",
+    "dimensions": "Dimensi",
+    "weight": "Bobot",
+    "material": "Material",
+    "madeToOrder": "Dibuat sesuai pesanan — estimasi produksi dan ongkos kirim dikonfirmasi via WhatsApp.",
+    "more": "Produk lainnya"
+  },
+  "cart": {
+    "title": "Keranjang Anda",
+    "empty": "Keranjang Anda masih kosong.",
+    "continue": "Lanjut belanja",
+    "subtotal": "Estimasi subtotal",
+    "subtotalNote": "Ongkos kirim dan DP diatur bersama tim kami via WhatsApp.",
+    "remove": "Hapus",
+    "checkout": "Checkout via WhatsApp",
+    "details": "Data Anda",
+    "name": "Nama lengkap",
+    "address": "Alamat",
+    "city": "Kota",
+    "note": "Catatan (opsional)",
+    "send": "Kirim pesanan via WhatsApp",
+    "back": "Kembali ke keranjang"
+  },
+  "custom": {
+    "title": "Pesanan Custom",
+    "intro": "Setiap produk bisa disesuaikan. Ceritakan kebutuhan Anda, tim kami akan membalas via WhatsApp dengan pilihan, harga, dan estimasi produksi.",
+    "steps": [
+      { "title": "Ceritakan", "body": "Pilih produk, warna rotan, dan kain — atau jelaskan ide Anda sendiri." },
+      { "title": "Kami konfirmasi", "body": "Kami balas via WhatsApp dengan harga, DP, dan estimasi produksi." },
+      { "title": "Kami buatkan", "body": "Produk Anda dibuat dengan tangan lalu dikirim ke alamat Anda." }
+    ],
+    "product": "Produk",
+    "productOther": "Lainnya / desain baru",
+    "quantity": "Jumlah",
+    "details": "Jelaskan permintaan Anda",
+    "detailsPlaceholder": "Ukuran, warna, kain, untuk ruang apa (rumah, kafe, hotel...)",
+    "submit": "Kirim permintaan via WhatsApp"
+  },
+  "about": {
+    "title": "Tentang",
+    "eyebrow": "Cerita kami",
+    "lead": "LUC3NTTHINGS membuat furnitur yang terasa tenang, hangat, dan jujur pada materialnya.",
+    "body": [
+      "Kami bekerja dengan rotan, kayu solid, kulit, dan kain tenun, membentuk setiap produk dengan tangan bersama pengrajin lokal di Indonesia.",
+      "Setiap desain berangkat dari cara ia akan digunakan — kursi untuk obrolan panjang, stool yang berpindah ke seluruh rumah, konter untuk kafe yang ramai. Setiap pesanan dibuat satu per satu, sehingga bisa disesuaikan dengan ruang, warna, dan kain pilihan Anda."
+    ],
+    "materialsTitle": "Material",
+    "materials": [
+      { "title": "Rotan", "body": "Alami, ringan, dan kuat, diikat dan dianyam dengan tangan." },
+      { "title": "Kayu solid", "body": "Kayu ash dan kayu lokal, diukir dan difinishing agar tahan lama." },
+      { "title": "Kain & kulit", "body": "Kain pelapis dipilih bersama Anda, dari bouclé hingga tenun kotak-kotak." }
+    ]
+  },
+  "contact": {
+    "title": "Kontak",
+    "intro": "Pertanyaan tentang produk, pesanan custom, atau proyek? Kami biasanya membalas dalam satu hari kerja.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "instagram": "Instagram",
+    "formTitle": "Kirim pesan",
+    "name": "Nama",
+    "message": "Pesan",
+    "submit": "Kirim via WhatsApp"
+  },
+  "newsletter": {
+    "title": "Jadi yang pertama tahu",
+    "body": "Produk baru dan penawaran khusus, beberapa kali setahun.",
+    "placeholder": "Alamat email",
+    "submit": "Berlangganan",
+    "thanks": "Terima kasih — silakan cek email Anda untuk konfirmasi.",
+    "unavailable": "Newsletter segera hadir. Sementara itu, ikuti kami di Instagram."
+  },
+  "footer": {
+    "explore": "Jelajahi",
+    "contact": "Kontak",
+    "rights": "Hak cipta dilindungi.",
+    "language": "Bahasa"
+  },
+  "wa": {
+    "orderIntro": "Halo LUC3NTTHINGS, saya ingin memesan:",
+    "customIntro": "Halo LUC3NTTHINGS, saya ingin pesanan custom:",
+    "contactIntro": "Halo LUC3NTTHINGS,",
+    "askIntro": "Halo LUC3NTTHINGS, saya ingin bertanya tentang",
+    "rattan": "Rotan",
+    "fabric": "Kain",
+    "qty": "Jumlah",
+    "notes": "Catatan",
+    "subtotal": "Estimasi subtotal",
+    "name": "Nama",
+    "address": "Alamat",
+    "details": "Detail",
+    "priceOnRequest": "harga via WhatsApp",
+    "closing": "Mohon info ongkos kirim dan DP-nya. Terima kasih!"
+  }
+}

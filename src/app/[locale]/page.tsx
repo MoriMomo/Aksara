@@ -1,0 +1,148 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { products } from "@/content/products";
+import { ProductCard } from "@/components/ProductCard";
+import { FadeIn } from "@/components/FadeIn";
+
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  const dict = await getDictionary(locale);
+
+  return (
+    <>
+      {/* Hero — split editorial, no murky top gradient */}
+      <section className="grid min-h-[calc(100vh-4rem)] bg-charcoal text-bone lg:grid-cols-12">
+        <div className="flex flex-col justify-center px-6 py-16 lg:col-span-6 lg:px-14 lg:py-24">
+          <p className="eyebrow text-sand/75">{dict.hero.eyebrow}</p>
+          <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.06] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+            {dict.hero.title}
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-sand/85">
+            {dict.hero.subtitle}
+          </p>
+          <div className="mt-10">
+            <Link
+              href={`/${locale}/shop`}
+              className="btn border-bone/60 text-bone hover:border-bone hover:bg-bone hover:text-charcoal"
+            >
+              {dict.hero.cta}
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative min-h-[55vh] bg-sand lg:col-span-6 lg:min-h-full">
+          <Image
+            src="/images/orlo-chair/dscf3932.webp"
+            alt="Orlo Armchair"
+            fill
+            preload
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
+        </div>
+      </section>
+
+      {/* Brand values */}
+      <section className="border-b border-charcoal/10 bg-bone">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3 lg:px-10 lg:py-20">
+          {dict.home.values.map((val) => (
+            <FadeIn key={val.title}>
+              <h2 className="font-serif text-2xl font-normal">{val.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-taupe">{val.body}</p>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured collection */}
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+        <FadeIn className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow">{dict.home.featuredEyebrow}</p>
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.01em] sm:text-4xl">
+              {dict.home.featuredTitle}
+            </h2>
+          </div>
+          <Link
+            href={`/${locale}/shop`}
+            className="text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors duration-150 hover:text-clay hover:decoration-clay"
+          >
+            {dict.home.viewAll}
+          </Link>
+        </FadeIn>
+
+        <div className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+          {products.map((product) => (
+            <FadeIn key={product.slug}>
+              <ProductCard product={product} locale={locale} dict={dict.shop} />
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      {/* Craftsmanship editorial split */}
+      <section className="border-t border-charcoal/10 bg-sand/60">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-12 lg:px-10">
+          <FadeIn className="grid grid-cols-2 gap-4 lg:col-span-7">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand">
+              <Image
+                src="/images/orlo-chair/dscf3922.webp"
+                alt="Orlo leather strap and brass buckle detail"
+                fill
+                sizes="(max-width: 1024px) 50vw, 30vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand">
+              <Image
+                src="/images/akarsa-chair/detail.webp"
+                alt="Akarsa hand-bound rattan joints"
+                fill
+                sizes="(max-width: 1024px) 50vw, 30vw"
+                className="object-cover mix-blend-multiply"
+              />
+            </div>
+          </FadeIn>
+
+          <FadeIn className="lg:col-span-5 lg:pl-6">
+            <p className="eyebrow">{dict.home.craftEyebrow}</p>
+            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.01em] sm:text-4xl">
+              {dict.home.craftTitle}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-charcoal/80">
+              {dict.home.craftBody}
+            </p>
+            <div className="mt-8">
+              <Link href={`/${locale}/about`} className="btn">
+                {dict.home.craftCta}
+              </Link>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Custom order banner */}
+      <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-28">
+        <FadeIn>
+          <p className="eyebrow">{dict.home.customEyebrow}</p>
+          <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.01em] sm:text-5xl">
+            {dict.home.customTitle}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-taupe">
+            {dict.home.customBody}
+          </p>
+          <div className="mt-8">
+            <Link href={`/${locale}/custom-order`} className="btn btn-solid">
+              {dict.home.customCta}
+            </Link>
+          </div>
+        </FadeIn>
+      </section>
+    </>
+  );
+}
