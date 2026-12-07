@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 import { formatIDR } from "@/lib/format";
 import { buildOrderMessage, cartSubtotal, waLink } from "@/lib/whatsapp";
+import { EASE_EDITORIAL, getGsap, prefersReducedMotion } from "@/lib/gsap";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/config";
 
@@ -22,6 +23,30 @@ export function CartDrawer({
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [note, setNote] = useState("");
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      if (backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.25, ease: EASE_EDITORIAL },
+        );
+      }
+      if (panelRef.current) {
+        gsap.fromTo(
+          panelRef.current,
+          { x: 40, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.35, ease: EASE_EDITORIAL, clearProps: "transform" },
+        );
+      }
+    });
+    return () => ctx.revert();
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -36,11 +61,13 @@ export function CartDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-charcoal/40 backdrop-blur-[2px]"
+        ref={backdropRef}
+        className="fixed inset-0 bg-charcoal/45 backdrop-blur-[2px]"
         onClick={closeCart}
         aria-hidden="true"
       />
       <aside
+        ref={panelRef}
         className="relative z-10 flex h-full w-full max-w-md flex-col bg-bone text-charcoal shadow-2xl"
         aria-label={dict.cart.title}
       >

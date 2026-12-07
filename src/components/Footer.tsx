@@ -16,8 +16,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="eyebrow text-taupe">{dict.footer.explore}</p>
-            <ul className="mt-5 space-y-3 text-sm text-sand/90">
+            <p className="eyebrow text-sand/75">{dict.footer.explore}</p>
+            <ul className="mt-5 space-y-3 text-base text-sand">
               <li>
                 <Link href={`/${locale}/shop`} className="hover:text-bone">
                   {dict.nav.shop}
@@ -42,8 +42,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
 
           <div className="md:col-span-3">
-            <p className="eyebrow text-taupe">{dict.footer.contact}</p>
-            <ul className="mt-5 space-y-3 text-sm text-sand/90">
+            <p className="eyebrow text-sand/75">{dict.footer.contact}</p>
+            <ul className="mt-5 space-y-3 text-base text-sand">
               <li>
                 <a
                   href={`https://wa.me/${site.whatsapp}`}
@@ -73,7 +73,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-taupe/25 pt-8 text-xs text-taupe sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-sand/15 pt-8 text-sm text-sand/80 sm:flex-row sm:items-center">
           <p>
             © 2026 {site.name}. {dict.footer.rights}
           </p>

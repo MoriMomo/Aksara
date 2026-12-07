@@ -34,7 +34,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 key={item.href}
                 href={item.href}
                 className={`text-sm transition-colors duration-150 ${
-                  active ? "text-charcoal font-medium" : "text-taupe hover:text-charcoal"
+                  active ? "font-medium text-charcoal" : "text-charcoal/75 hover:text-charcoal"
                 }`}
               >
                 {item.label}
@@ -64,7 +64,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <div className="flex items-center gap-5 text-sm">
           <Link
             href={switchedPath}
-            className="text-taupe transition-colors duration-150 hover:text-charcoal"
+            className="text-charcoal/75 transition-colors duration-150 hover:text-charcoal"
           >
             <span className={locale === "en" ? "font-medium text-charcoal" : ""}>
               EN

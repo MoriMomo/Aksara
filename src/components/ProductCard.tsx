@@ -34,7 +34,7 @@ export function ProductCard({
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <div>
-          <h3 className="font-serif text-2xl font-normal text-charcoal">
+          <h3 className="font-serif text-[1.65rem] font-medium leading-snug text-charcoal">
             {product.name[locale]}
           </h3>
           <p className="mt-1 text-sm text-taupe">{product.tagline[locale]}</p>

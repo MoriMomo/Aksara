@@ -26,8 +26,8 @@ export function NewsletterForm({ dict }: { dict: Dictionary["newsletter"] }) {
 
   return (
     <div>
-      <h3 className="font-serif text-2xl font-light text-bone">{dict.title}</h3>
-      <p className="mt-2 text-sm text-sand/80">{dict.body}</p>
+      <h3 className="font-serif text-2xl font-normal text-bone">{dict.title}</h3>
+      <p className="mt-2 text-base text-sand/85">{dict.body}</p>
 
       <form
         action={site.mailchimpAction || undefined}
@@ -43,21 +43,21 @@ export function NewsletterForm({ dict }: { dict: Dictionary["newsletter"] }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={dict.placeholder}
-          className="flex-1 border-b border-taupe/60 bg-transparent py-2.5 text-sm text-bone placeholder:text-taupe focus:border-bone focus:outline-none"
+          className="flex-1 border-b border-sand/40 bg-transparent py-2.5 text-base text-bone placeholder:text-sand/65 focus:border-bone focus:outline-none"
         />
         <button
           type="submit"
-          className="rounded-[8px] border border-bone/50 px-5 py-2.5 text-sm font-medium text-bone transition-colors duration-150 hover:bg-bone hover:text-charcoal"
+          className="rounded-[8px] border border-sand/60 px-5 py-2.5 text-sm font-medium text-bone transition-colors duration-150 hover:bg-bone hover:text-charcoal"
         >
           {dict.submit}
         </button>
       </form>
 
       {status === "sent" && (
-        <p className="mt-3 text-xs text-sand">{dict.thanks}</p>
+        <p className="mt-3 text-sm text-sand">{dict.thanks}</p>
       )}
       {status === "unavailable" && (
-        <p className="mt-3 text-xs text-sand/80">{dict.unavailable}</p>
+        <p className="mt-3 text-sm text-sand/85">{dict.unavailable}</p>
       )}
     </div>
   );

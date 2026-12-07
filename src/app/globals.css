@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* LUC3NTTHINGS — warm craft neutral ramp & clay accent */
+/* LUC3NTTHINGS — warm craft neutral ramp & high-contrast readable ink */
 @theme {
   --color-bone: #f7f4ee;
   --color-sand: #efe9df;
-  --color-taupe: #7b7266;
-  --color-clay: #7a5c3e;
-  --color-charcoal: #1f1b16;
+  --color-taupe: #5c5349;
+  --color-clay: #735334;
+  --color-charcoal: #1b1814;
 
-  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-serif: var(--font-newsreader), "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
@@ -20,6 +20,8 @@ body {
   background: var(--color-bone);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -27,10 +29,10 @@ body {
   background: var(--color-sand);
 }
 
-/* Quiet sentence-case section label */
+/* Quiet sentence-case section label (13px, >= 5.9:1 on bone/sand) */
 .eyebrow {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   letter-spacing: 0.01em;
   font-weight: 500;
   color: var(--color-taupe);
@@ -43,11 +45,11 @@ body {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.375rem;
   border-radius: 8px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  border: 1px solid rgb(31 27 22 / 0.22);
+  border: 1px solid rgb(27 24 20 / 0.28);
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
     color 150ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -83,31 +85,17 @@ body {
 .field {
   width: 100%;
   background: transparent;
-  border-bottom: 1px solid rgb(31 27 22 / 0.16);
+  border-bottom: 1px solid rgb(27 24 20 / 0.24);
   padding: 0.625rem 0;
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  color: var(--color-charcoal);
   outline: none;
   transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.field::placeholder {
+  color: var(--color-taupe);
+  opacity: 0.85;
+}
 .field:focus {
   border-color: var(--color-charcoal);
-}
-
-/* Scroll reveal: 8px rise, single easing curve */
-.fade-in {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fade-in.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
