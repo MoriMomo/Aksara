@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { products } from "@/content/products";
 import { ProductCard } from "@/components/ProductCard";
 import { HeroEntrance, ScrollReveal, ScrollStagger } from "@/components/Motion";
+import HoloMosaic from "@/components/HoloMosaic";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -17,29 +18,56 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       {/* Hero — visual-first on mobile, 50/50 split on desktop */}
       <HeroEntrance className="grid bg-charcoal text-bone lg:min-h-[calc(100vh-4rem)] lg:grid-cols-12">
-        <div className="flex flex-col justify-center px-6 py-10 lg:col-span-6 lg:px-14 lg:py-24">
-          <p data-hero-item className="eyebrow text-sand/85">
-            {dict.hero.eyebrow}
-          </p>
-          <h1
-            data-hero-item
-            className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:mt-4 lg:text-6xl"
-          >
-            {dict.hero.title}
-          </h1>
-          <p
-            data-hero-item
-            className="mt-4 max-w-lg text-base leading-relaxed text-sand/90 lg:mt-6"
-          >
-            {dict.hero.subtitle}
-          </p>
-          <div data-hero-item className="mt-7 lg:mt-10">
-            <Link
-              href={`/${locale}/shop`}
-              className="btn w-full border-sand/65 text-bone hover:border-bone hover:bg-bone hover:text-charcoal sm:w-auto"
+        <div className="relative flex flex-col justify-center overflow-hidden px-6 py-10 lg:col-span-6 lg:px-14 lg:py-24">
+          <div className="pointer-events-none absolute inset-0">
+            <HoloMosaic
+              color="#1b1814"
+              metalColor="#c8a97e"
+              spectrum="warm"
+              tileSize={1.2}
+              gap={0.08}
+              scatter={0.25}
+              tilt={0.28}
+              saturation={0.14}
+              intensity={0.9}
+              ripple={0.45}
+              glitter={0.16}
+              sheen={0.55}
+              grain={0.05}
+              speed={0.35}
+              fade={0.3}
+              opacity={0.34}
+              dpr={1.5}
+              intro
+              mouseInteraction
+              flipOnClick
+            />
+          </div>
+
+          <div className="relative z-10">
+            <p data-hero-item className="eyebrow text-sand/85">
+              {dict.hero.eyebrow}
+            </p>
+            <h1
+              data-hero-item
+              className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:mt-4 lg:text-6xl"
             >
-              {dict.hero.cta}
-            </Link>
+              {dict.hero.title}
+            </h1>
+            <p
+              data-hero-item
+              className="mt-4 max-w-lg text-base leading-relaxed text-sand/90 lg:mt-6"
+            >
+              {dict.hero.subtitle}
+            </p>
+            <div data-hero-item className="mt-7 lg:mt-10">
+              <Link
+                href={`/${locale}/shop`}
+                className="btn w-full border-sand/65 bg-charcoal/50 text-bone backdrop-blur-[2px] hover:border-bone hover:bg-bone hover:text-charcoal sm:w-auto"
+              >
+                {dict.hero.cta}
+              </Link>
+            </div>
           </div>
         </div>
 
