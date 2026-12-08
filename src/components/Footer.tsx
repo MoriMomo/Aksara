@@ -74,9 +74,23 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-sand/15 pt-8 text-sm text-sand/80 sm:flex-row sm:items-center">
-          <p>
-            © 2026 {site.name}. {dict.footer.rights}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>
+              © 2026 {site.name}. {dict.footer.rights}
+            </p>
+            <Link
+              href={`/${locale}/terms`}
+              className="text-sand/85 underline decoration-sand/30 underline-offset-4 hover:text-bone"
+            >
+              {dict.footer.terms}
+            </Link>
+            <Link
+              href={`/${locale}/privacy`}
+              className="text-sand/85 underline decoration-sand/30 underline-offset-4 hover:text-bone"
+            >
+              {dict.footer.privacy}
+            </Link>
+          </div>
           <div className="flex items-center gap-4">
             <span>{dict.footer.language}:</span>
             <Link href={`/${otherLocale}`} className="text-sand underline underline-offset-4">
