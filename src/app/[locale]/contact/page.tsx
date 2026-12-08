@@ -1,9 +1,25 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
 import { ScrollReveal } from "@/components/Motion";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/contact">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const dict = await getDictionary(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/contact",
+    title: dict.contact.title,
+    description: dict.contact.intro,
+  });
+}
 
 export default async function ContactPage({
   params,

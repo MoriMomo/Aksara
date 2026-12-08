@@ -1,8 +1,25 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildPageMetadata } from "@/lib/seo";
 import { ScrollReveal, ScrollStagger } from "@/components/Motion";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/about">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const dict = await getDictionary(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/about",
+    title: dict.about.title,
+    description: dict.about.lead,
+    image: "/images/orlo-chair/dscf3943.webp",
+  });
+}
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;

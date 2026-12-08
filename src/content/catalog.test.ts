@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import en from "../i18n/dictionaries/en.json";
 import id from "../i18n/dictionaries/id.json";
 import { formatIDR } from "../lib/format";
+import { buildPageMetadata } from "../lib/seo";
 import { products } from "./products";
 import { fabricSwatches, findSwatch, rattanSwatches } from "./swatches";
 
@@ -49,5 +50,20 @@ describe("catalog & i18n integrity", () => {
 
   it("formatIDR formats Indonesian Rupiah cleanly", () => {
     expect(formatIDR(3850000)).toBe("Rp 3.850.000");
+  });
+
+  it("public/llms.txt exists and buildPageMetadata sets canonical + hreflang", () => {
+    const llmsPath = path.resolve(import.meta.dirname, "../../public/llms.txt");
+    expect(existsSync(llmsPath)).toBe(true);
+
+    const meta = buildPageMetadata({
+      locale: "id",
+      path: "/shop",
+      title: "Belanja",
+      description: "Katalog furnitur",
+    });
+    expect(meta.alternates?.canonical).toBe("/id/shop");
+    expect(meta.alternates?.languages?.en).toBe("/en/shop");
+    expect(meta.alternates?.languages?.id).toBe("/id/shop");
   });
 });

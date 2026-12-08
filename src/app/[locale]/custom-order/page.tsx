@@ -1,8 +1,24 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildPageMetadata } from "@/lib/seo";
 import { CustomOrderForm } from "@/components/CustomOrderForm";
 import { ScrollReveal, ScrollStagger } from "@/components/Motion";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/custom-order">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const dict = await getDictionary(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/custom-order",
+    title: dict.custom.title,
+    description: dict.custom.intro,
+  });
+}
 
 export default async function CustomOrderPage({
   params,

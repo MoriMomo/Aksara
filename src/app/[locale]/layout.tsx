@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { site } from "@/content/site";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -40,12 +41,16 @@ export async function generateMetadata({
   if (!hasLocale(locale)) return {};
   const dict = await getDictionary(locale);
   return {
-    title: dict.meta.title,
+    metadataBase: new URL(site.url),
+    title: {
+      default: dict.meta.title,
+      template: `%s | ${site.name}`,
+    },
     description: dict.meta.description,
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
-      title: "LUC3NTTHINGS",
+      title: site.name,
     },
     icons: {
       apple: "/icons/apple-touch-icon.png",
@@ -61,10 +66,23 @@ export default async function LocaleLayout({
   if (!hasLocale(locale)) notFound();
 
   const dict = await getDictionary(locale);
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    telephone: `+${site.whatsapp}`,
+    sameAs: [site.instagramUrl],
+  };
 
   return (
     <html lang={locale} className={`${newsreader.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
         <CartProvider>
           <Header locale={locale} dict={dict} />
           <main className="flex-1">{children}</main>

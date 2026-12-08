@@ -1,0 +1,26 @@
+# LUC3NTTHINGS
+
+> Handcrafted rattan and solid wood furniture, made to order in Indonesia. Customise rattan tone and upholstery fabric, and order directly via WhatsApp.
+
+## Overview
+- **Brand**: LUC3NTTHINGS
+- **Languages**: English (`/en`) and Indonesian (`/id`)
+- **Ordering**: Made to order; retail & custom inquiries via WhatsApp (`+62 823-5370-1038`)
+- **Email**: `luc3ntthings@gmail.com`
+- **Instagram**: `@luc3ntthings`
+
+## Key Pages
+- Home (EN): `/en`
+- Home (ID): `/id`
+- Shop Catalog: `/en/shop` · `/id/shop`
+- Custom Order: `/en/custom-order` · `/id/custom-order`
+- About & Materials: `/en/about` · `/id/about`
+- Contact: `/en/contact` · `/id/contact`
+- Terms of Service: `/en/terms` · `/id/terms`
+- Privacy Policy: `/en/privacy` · `/id/privacy`
+
+## Furniture Collection
+- **Akarsa Lounge Chair** (`/en/shop/akarsa-chair`): Natural rattan backrest spindles, lacquered rattan frame, woven seat cushion. Starting from Rp 3.850.000.
+- **Orlo Armchair** (`/en/shop/orlo-chair`): Dark stained ash wood frame, brass spindles, chenille cushions, genuine leather magazine pocket. Starting from Rp 4.950.000.
+- **Block Stool & Side Table** (`/en/shop/memphis-stool`): Lacquered solid & engineered wood with integrated magazine slot. Starting from Rp 1.850.000.
+- **Pagoda Café Kiosk** (`/en/shop/pagoda-kiosk`): Bespoke commercial beverage & food pavilion with slatted timber, brass lattice, and stainless steel counter. Price on request.

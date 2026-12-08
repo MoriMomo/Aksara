@@ -44,7 +44,7 @@ export function ProductGallery({
           >
             <Image
               src={src}
-              alt={`${alt} ${idx + 1}`}
+              alt={idx === 0 ? `${alt} — studio view` : `${alt} — angle ${idx + 1}`}
               fill
               preload={idx === 0}
               sizes="(max-width: 1024px) 100vw, 55vw"
@@ -92,7 +92,7 @@ export function ProductGallery({
             >
               <Image
                 src={src}
-                alt={`${alt} ${idx + 1}`}
+                alt={idx === 0 ? `${alt} — studio view` : `${alt} — angle ${idx + 1}`}
                 fill
                 sizes="120px"
                 className="object-cover mix-blend-multiply"

@@ -1,12 +1,29 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildPageMetadata } from "@/lib/seo";
 import { products } from "@/content/products";
 import { ProductCard } from "@/components/ProductCard";
 import { HeroEntrance, ScrollReveal, ScrollStagger } from "@/components/Motion";
 import HoloMosaic from "@/components/HoloMosaic";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const dict = await getDictionary(locale);
+  return buildPageMetadata({
+    locale,
+    path: "",
+    title: dict.meta.title,
+    description: dict.meta.description,
+    absoluteTitle: true,
+  });
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
