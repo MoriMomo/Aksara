@@ -11,6 +11,7 @@ import {
 import type { Product } from "@/content/products";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
+import { formatIDR } from "@/lib/format";
 import { buildProductAskMessage, waLink } from "@/lib/whatsapp";
 
 function SwatchRow({
@@ -38,7 +39,7 @@ function SwatchRow({
         <span className="eyebrow">{label}</span>
         <span className="text-xs text-charcoal">{displayName}</span>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {options.map((swatch) => {
           const isSelected = selected === swatch.id;
           return (
@@ -48,19 +49,23 @@ function SwatchRow({
               onClick={() => onSelect(swatch.id)}
               title={swatch.name[locale]}
               aria-label={swatch.name[locale]}
-              className={`h-8 w-8 rounded-full border transition-transform ${
-                isSelected
-                  ? "scale-110 border-charcoal ring-2 ring-charcoal/25 ring-offset-2 ring-offset-bone"
-                  : "border-taupe/50 hover:scale-105"
-              }`}
-              style={{ backgroundColor: swatch.hex }}
-            />
+              className="flex h-11 w-11 items-center justify-center rounded-full"
+            >
+              <span
+                className={`block h-8 w-8 rounded-full border transition-transform duration-150 ${
+                  isSelected
+                    ? "scale-110 border-charcoal ring-2 ring-charcoal/25 ring-offset-2 ring-offset-bone"
+                    : "border-taupe/50 hover:scale-105"
+                }`}
+                style={{ backgroundColor: swatch.hex }}
+              />
+            </button>
           );
         })}
         <button
           type="button"
           onClick={() => onSelect("custom")}
-          className={`rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+          className={`min-h-[44px] rounded-[8px] border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ${
             selected === "custom"
               ? "border-charcoal bg-charcoal text-bone"
               : "border-charcoal/20 text-charcoal hover:border-charcoal"
@@ -157,21 +162,21 @@ export function ProductConfigurator({
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <div className="flex min-h-[44px] items-center gap-4 rounded-[8px] border border-charcoal/20 px-4 text-sm tabular-nums">
+        <div className="flex min-h-[44px] items-center rounded-[8px] border border-charcoal/20 text-sm tabular-nums">
           <button
             type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="px-1 transition-colors duration-150 hover:text-clay"
+            className="inline-flex h-11 w-11 items-center justify-center transition-colors duration-150 hover:text-clay"
           >
             −
           </button>
-          <span className="min-w-4 text-center">{qty}</span>
+          <span className="min-w-6 text-center">{qty}</span>
           <button
             type="button"
             onClick={() => setQty((q) => q + 1)}
             aria-label="Increase quantity"
-            className="px-1 transition-colors duration-150 hover:text-clay"
+            className="inline-flex h-11 w-11 items-center justify-center transition-colors duration-150 hover:text-clay"
           >
             +
           </button>
@@ -194,6 +199,25 @@ export function ProductConfigurator({
       >
         {dict.product.askWhatsApp}
       </a>
+
+      {/* Mobile sticky bottom price + Add to cart bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-charcoal/10 bg-bone/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden">
+        <div className="min-w-0">
+          <p className="truncate text-xs text-taupe">{product.name[locale]}</p>
+          <p className="text-sm font-medium text-charcoal tabular-nums">
+            {product.priceFrom !== null
+              ? `${dict.shop.priceFrom} ${formatIDR(product.priceFrom * qty)}`
+              : dict.shop.priceOnRequest}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleAdd}
+          className="btn btn-solid shrink-0 px-5"
+        >
+          {added ? dict.product.added : dict.product.addToCart}
+        </button>
+      </div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <footer className="bg-charcoal text-bone">
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 pb-28 pt-20 md:pb-20 lg:px-10">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <NewsletterForm dict={dict.newsletter} />

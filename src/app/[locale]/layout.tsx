@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -8,6 +8,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -27,6 +28,11 @@ export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+export const viewport: Viewport = {
+  themeColor: "#f7f4ee",
+  viewportFit: "cover",
+};
+
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -36,6 +42,14 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "LUC3NTTHINGS",
+    },
+    icons: {
+      apple: "/icons/apple-touch-icon.png",
+    },
   };
 }
 
@@ -55,6 +69,7 @@ export default async function LocaleLayout({
           <Header locale={locale} dict={dict} />
           <main className="flex-1">{children}</main>
           <Footer locale={locale} dict={dict} />
+          <MobileBottomNav locale={locale} dict={dict} />
           <CartDrawer locale={locale} dict={dict} />
         </CartProvider>
       </body>

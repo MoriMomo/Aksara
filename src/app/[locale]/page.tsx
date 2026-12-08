@@ -15,28 +15,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* Hero — split editorial with GSAP entrance */}
-      <HeroEntrance className="grid min-h-[calc(100vh-4rem)] bg-charcoal text-bone lg:grid-cols-12">
-        <div className="flex flex-col justify-center px-6 py-16 lg:col-span-6 lg:px-14 lg:py-24">
+      {/* Hero — visual-first on mobile, 50/50 split on desktop */}
+      <HeroEntrance className="grid bg-charcoal text-bone lg:min-h-[calc(100vh-4rem)] lg:grid-cols-12">
+        <div className="flex flex-col justify-center px-6 py-10 lg:col-span-6 lg:px-14 lg:py-24">
           <p data-hero-item className="eyebrow text-sand/85">
             {dict.hero.eyebrow}
           </p>
           <h1
             data-hero-item
-            className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-6xl"
+            className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:mt-4 lg:text-6xl"
           >
             {dict.hero.title}
           </h1>
           <p
             data-hero-item
-            className="mt-6 max-w-lg text-base leading-relaxed text-sand/90"
+            className="mt-4 max-w-lg text-base leading-relaxed text-sand/90 lg:mt-6"
           >
             {dict.hero.subtitle}
           </p>
-          <div data-hero-item className="mt-10">
+          <div data-hero-item className="mt-7 lg:mt-10">
             <Link
               href={`/${locale}/shop`}
-              className="btn border-sand/65 text-bone hover:border-bone hover:bg-bone hover:text-charcoal"
+              className="btn w-full border-sand/65 text-bone hover:border-bone hover:bg-bone hover:text-charcoal sm:w-auto"
             >
               {dict.hero.cta}
             </Link>
@@ -45,7 +45,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         <div
           data-hero-media
-          className="relative min-h-[55vh] bg-sand lg:col-span-6 lg:min-h-full"
+          className="relative order-first h-[44svh] min-h-[280px] bg-sand lg:order-last lg:col-span-6 lg:h-auto lg:min-h-full"
         >
           <Image
             src="/images/orlo-chair/dscf3932.webp"

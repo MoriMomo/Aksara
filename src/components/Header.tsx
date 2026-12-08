@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { useCart } from "./CartProvider";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/config";
@@ -13,7 +14,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const otherLocale: Locale = locale === "en" ? "id" : "en";
-  const switchedPath = pathname.replace(`/${locale}`, `/${otherLocale}`) || `/${otherLocale}`;
+  const switchedPath =
+    pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${otherLocale}`) ||
+    `/${otherLocale}`;
 
   const navLinks = [
     { href: `/${locale}/shop`, label: dict.nav.shop },
@@ -24,17 +27,20 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-bone/95 text-charcoal backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Desktop left nav */}
         <nav className="hidden items-center gap-7 md:flex">
           {navLinks.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`text-sm transition-colors duration-150 ${
-                  active ? "font-medium text-charcoal" : "text-charcoal/75 hover:text-charcoal"
+                  active
+                    ? "font-medium text-charcoal"
+                    : "text-charcoal/75 hover:text-charcoal"
                 }`}
               >
                 {item.label}
@@ -43,13 +49,18 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           })}
         </nav>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu button (44x44 touch target) */}
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className="text-sm font-medium text-charcoal md:hidden"
+          aria-label={menuOpen ? dict.nav.close : dict.nav.menu}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-charcoal md:hidden"
         >
-          {menuOpen ? dict.nav.close : dict.nav.menu}
+          {menuOpen ? (
+            <X size={20} strokeWidth={1.5} />
+          ) : (
+            <Menu size={20} strokeWidth={1.5} />
+          )}
         </button>
 
         {/* Center wordmark */}
@@ -61,10 +72,10 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </Link>
 
         {/* Right: Language toggle + Cart */}
-        <div className="flex items-center gap-5 text-sm">
+        <div className="flex items-center gap-3 text-sm sm:gap-5">
           <Link
             href={switchedPath}
-            className="text-charcoal/75 transition-colors duration-150 hover:text-charcoal"
+            className="inline-flex min-h-[44px] items-center px-1.5 text-charcoal/75 transition-colors duration-150 hover:text-charcoal"
           >
             <span className={locale === "en" ? "font-medium text-charcoal" : ""}>
               EN
@@ -78,7 +89,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <button
             type="button"
             onClick={openCart}
-            className="font-medium text-charcoal tabular-nums transition-colors duration-150 hover:text-clay"
+            className="hidden min-h-[44px] items-center font-medium text-charcoal tabular-nums transition-colors duration-150 hover:text-clay md:inline-flex"
           >
             {dict.nav.cart} ({totalCount})
           </button>
@@ -87,11 +98,11 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
       {/* Mobile menu drawer */}
       {menuOpen && (
-        <nav className="flex flex-col gap-4 border-t border-charcoal/10 bg-bone px-6 py-6 text-charcoal md:hidden">
+        <nav className="flex flex-col border-t border-charcoal/10 bg-bone px-4 py-4 text-charcoal md:hidden">
           <Link
             href={`/${locale}`}
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium"
+            className="flex min-h-[44px] items-center px-2 text-base font-medium"
           >
             {dict.nav.home}
           </Link>
@@ -100,7 +111,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="text-sm font-medium"
+              className="flex min-h-[44px] items-center px-2 text-base font-medium"
             >
               {item.label}
             </Link>

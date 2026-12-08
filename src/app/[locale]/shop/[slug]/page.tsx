@@ -28,7 +28,7 @@ export default async function ProductDetailPage({
   const others = products.filter((p) => p.slug !== product.slug).slice(0, 2);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-10">
+    <div className="mx-auto max-w-7xl px-6 pb-28 pt-10 md:pb-24 md:pt-12 lg:px-10">
       <Link
         href={`/${locale}/shop`}
         className="eyebrow inline-block transition-colors duration-150 hover:text-charcoal"

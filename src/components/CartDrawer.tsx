@@ -38,10 +38,18 @@ export function CartDrawer({
         );
       }
       if (panelRef.current) {
+        const isMobile = window.innerWidth < 768;
         gsap.fromTo(
           panelRef.current,
-          { x: 40, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.35, ease: EASE_EDITORIAL, clearProps: "transform" },
+          isMobile ? { y: 48, opacity: 0 } : { x: 40, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease: EASE_EDITORIAL,
+            clearProps: "transform",
+          },
         );
       }
     });
@@ -59,7 +67,7 @@ export function CartDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end">
       <div
         ref={backdropRef}
         className="fixed inset-0 bg-charcoal/45 backdrop-blur-[2px]"
@@ -68,17 +76,21 @@ export function CartDrawer({
       />
       <aside
         ref={panelRef}
-        className="relative z-10 flex h-full w-full max-w-md flex-col bg-bone text-charcoal shadow-2xl"
+        className="relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-[16px] bg-bone text-charcoal shadow-2xl md:h-full md:max-h-none md:max-w-md md:rounded-none"
         aria-label={dict.cart.title}
       >
-        <div className="flex items-center justify-between border-b border-charcoal/10 px-6 py-5">
+        <div className="flex justify-center pt-3 md:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-charcoal/15" />
+        </div>
+
+        <div className="flex items-center justify-between border-b border-charcoal/10 px-6 py-4 md:py-5">
           <h2 className="font-serif text-2xl font-normal">
             {step === "cart" ? dict.cart.title : dict.cart.details}
           </h2>
           <button
             type="button"
             onClick={closeCart}
-            className="text-sm font-medium text-taupe transition-colors duration-150 hover:text-charcoal"
+            className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-taupe transition-colors duration-150 hover:text-charcoal"
           >
             {dict.nav.close}
           </button>
@@ -116,27 +128,27 @@ export function CartDrawer({
                       )}
                     </div>
                     <div className="mt-3 flex items-center justify-between">
-                      <div className="flex items-center gap-3 rounded-[6px] border border-charcoal/20 px-2.5 py-1 text-xs tabular-nums">
+                      <div className="flex items-center rounded-[8px] border border-charcoal/20 text-sm tabular-nums">
                         <button
                           type="button"
                           onClick={() => updateQty(item.id, item.qty - 1)}
                           aria-label="Decrease quantity"
-                          className="px-1 hover:text-clay"
+                          className="inline-flex h-11 w-11 items-center justify-center hover:text-clay"
                         >
                           −
                         </button>
-                        <span>{item.qty}</span>
+                        <span className="min-w-6 text-center">{item.qty}</span>
                         <button
                           type="button"
                           onClick={() => updateQty(item.id, item.qty + 1)}
                           aria-label="Increase quantity"
-                          className="px-1 hover:text-clay"
+                          className="inline-flex h-11 w-11 items-center justify-center hover:text-clay"
                         >
                           +
                         </button>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-medium tabular-nums">
+                        <p className="text-sm font-medium tabular-nums">
                           {item.priceFrom !== null
                             ? formatIDR(item.priceFrom * item.qty)
                             : dict.shop.priceOnRequest}
@@ -144,7 +156,7 @@ export function CartDrawer({
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          className="mt-0.5 text-[11px] text-taupe underline hover:text-charcoal"
+                          className="mt-1 inline-flex min-h-[36px] items-center text-xs text-taupe underline hover:text-charcoal"
                         >
                           {dict.cart.remove}
                         </button>
@@ -197,7 +209,7 @@ export function CartDrawer({
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-taupe/30 px-6 py-5">
+          <div className="border-t border-taupe/30 px-6 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
             <div className="flex items-baseline justify-between">
               <span className="eyebrow">{dict.cart.subtotal}</span>
               <span className="font-serif text-xl">

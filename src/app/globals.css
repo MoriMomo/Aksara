@@ -99,3 +99,18 @@ body {
 .field:focus {
   border-color: var(--color-charcoal);
 }
+
+/* Prevent iOS Safari auto-zoom on form focus */
+input,
+textarea,
+select {
+  font-size: 1rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
