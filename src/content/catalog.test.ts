@@ -18,12 +18,16 @@ function collectKeys(obj: Record<string, unknown>, prefix = ""): string[] {
 }
 
 describe("catalog & i18n integrity", () => {
-  it("every product image and hoverImage exists in public/", () => {
+  it("every product image, hoverImage, and optional model3d.src exists in public/", () => {
     const publicDir = path.resolve(import.meta.dirname, "../../public");
     for (const p of products) {
       for (const img of [...p.images, p.hoverImage]) {
         const filePath = path.join(publicDir, img);
         expect(existsSync(filePath), `Missing image ${img}`).toBe(true);
+      }
+      if (p.model3d?.src) {
+        const modelPath = path.join(publicDir, p.model3d.src);
+        expect(existsSync(modelPath), `Missing 3D model ${p.model3d.src}`).toBe(true);
       }
     }
   });

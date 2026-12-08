@@ -61,7 +61,14 @@
     "weight": "Weight",
     "material": "Material",
     "madeToOrder": "Made to order — production time and shipping cost are confirmed via WhatsApp.",
-    "more": "You may also like"
+    "more": "You may also like",
+    "viewPhotos": "Photos",
+    "view3d": "3D View",
+    "resetView": "Reset",
+    "autoRotate": "Auto-rotate",
+    "dragHint": "Drag to rotate · Pinch or scroll to zoom",
+    "previewNote": "Interactive 3D colour preview — final weave and grain handcrafted to order",
+    "webglFallback": "3D preview unavailable on this device. Showing studio photos."
   },
   "cart": {
     "title": "Your cart",

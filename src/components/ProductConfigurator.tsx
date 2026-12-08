@@ -82,10 +82,18 @@ export function ProductConfigurator({
   product,
   locale,
   dict,
+  rattanId: controlledRattanId,
+  fabricId: controlledFabricId,
+  onRattanChange,
+  onFabricChange,
 }: {
   product: Product;
   locale: Locale;
   dict: Dictionary;
+  rattanId?: string;
+  fabricId?: string;
+  onRattanChange?: (id: string) => void;
+  onFabricChange?: (id: string) => void;
 }) {
   const { addItem } = useCart();
 
@@ -96,12 +104,16 @@ export function ProductConfigurator({
     product.fabricOptions.includes(s.id),
   );
 
-  const [rattanId, setRattanId] = useState(
+  const [internalRattanId, setInternalRattanId] = useState(
     availableRattan[0]?.id ?? "custom",
   );
-  const [fabricId, setFabricId] = useState(
+  const [internalFabricId, setInternalFabricId] = useState(
     availableFabric[0]?.id ?? "custom",
   );
+  const rattanId = controlledRattanId ?? internalRattanId;
+  const fabricId = controlledFabricId ?? internalFabricId;
+  const setRattanId = onRattanChange ?? setInternalRattanId;
+  const setFabricId = onFabricChange ?? setInternalFabricId;
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
   const [added, setAdded] = useState(false);

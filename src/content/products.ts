@@ -18,6 +18,12 @@ export type Product = {
   };
   rattanOptions: string[];
   fabricOptions: string[];
+  /** Optional .glb path under public/ (e.g. "/models/akarsa-chair.glb"). */
+  model3d?: {
+    src?: string;
+    scale?: number;
+    camera?: [number, number, number];
+  };
 };
 
 export const products: Product[] = [

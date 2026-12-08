@@ -61,7 +61,14 @@
     "weight": "Bobot",
     "material": "Material",
     "madeToOrder": "Dibuat sesuai pesanan — estimasi produksi dan ongkos kirim dikonfirmasi via WhatsApp.",
-    "more": "Produk lainnya"
+    "more": "Produk lainnya",
+    "viewPhotos": "Foto",
+    "view3d": "Tampilan 3D",
+    "resetView": "Reset",
+    "autoRotate": "Putar otomatis",
+    "dragHint": "Geser untuk putar · Cubit atau scroll untuk zoom",
+    "previewNote": "Pratinjau warna 3D interaktif — anyaman & serat akhir dibuat dengan tangan",
+    "webglFallback": "Pratinjau 3D tidak tersedia di perangkat ini. Menampilkan foto studio."
   },
   "cart": {
     "title": "Keranjang Anda",
