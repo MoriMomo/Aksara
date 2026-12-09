@@ -49,6 +49,7 @@ function SwatchRow({
               onClick={() => onSelect(swatch.id)}
               title={swatch.name[locale]}
               aria-label={swatch.name[locale]}
+              aria-pressed={isSelected}
               className="flex h-11 w-11 items-center justify-center rounded-full"
             >
               <span
@@ -65,6 +66,7 @@ function SwatchRow({
         <button
           type="button"
           onClick={() => onSelect("custom")}
+          aria-pressed={selected === "custom"}
           className={`min-h-[44px] rounded-[8px] border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ${
             selected === "custom"
               ? "border-charcoal bg-charcoal text-bone"
@@ -163,8 +165,13 @@ export function ProductConfigurator({
       />
 
       <div>
-        <label className="eyebrow block">{dict.product.notes}</label>
+        <label htmlFor="product-notes" className="eyebrow block">
+          {dict.product.notes}
+        </label>
         <input
+          id="product-notes"
+          name="notes"
+          autoComplete="off"
           type="text"
           value={note}
           onChange={(e) => setNote(e.target.value)}

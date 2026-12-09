@@ -76,7 +76,7 @@ export function CartDrawer({
       />
       <aside
         ref={panelRef}
-        className="relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-[16px] bg-bone text-charcoal shadow-2xl md:h-full md:max-h-none md:max-w-md md:rounded-none"
+        className="relative z-10 flex max-h-[88dvh] w-full flex-col overscroll-contain rounded-t-[16px] bg-bone text-charcoal shadow-2xl md:h-full md:max-h-none md:max-w-md md:rounded-none"
         aria-label={dict.cart.title}
       >
         <div className="flex justify-center pt-3 md:hidden" aria-hidden="true">
@@ -169,8 +169,13 @@ export function CartDrawer({
           ) : (
             <form id="wa-checkout-form" onSubmit={handleCheckoutSubmit} className="space-y-6">
               <div>
-                <label className="eyebrow block">{dict.cart.name}</label>
+                <label htmlFor="checkout-name" className="eyebrow block">
+                  {dict.cart.name}
+                </label>
                 <input
+                  id="checkout-name"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -178,8 +183,13 @@ export function CartDrawer({
                 />
               </div>
               <div>
-                <label className="eyebrow block">{dict.cart.address}</label>
+                <label htmlFor="checkout-address" className="eyebrow block">
+                  {dict.cart.address}
+                </label>
                 <input
+                  id="checkout-address"
+                  name="street-address"
+                  autoComplete="street-address"
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
@@ -187,8 +197,13 @@ export function CartDrawer({
                 />
               </div>
               <div>
-                <label className="eyebrow block">{dict.cart.city}</label>
+                <label htmlFor="checkout-city" className="eyebrow block">
+                  {dict.cart.city}
+                </label>
                 <input
+                  id="checkout-city"
+                  name="city"
+                  autoComplete="address-level2"
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
@@ -196,8 +211,13 @@ export function CartDrawer({
                 />
               </div>
               <div>
-                <label className="eyebrow block">{dict.cart.note}</label>
+                <label htmlFor="checkout-note" className="eyebrow block">
+                  {dict.cart.note}
+                </label>
                 <textarea
+                  id="checkout-note"
+                  name="note"
+                  autoComplete="off"
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}

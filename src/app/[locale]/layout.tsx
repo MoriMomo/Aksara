@@ -84,8 +84,16 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
         <CartProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[8px] focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-bone"
+          >
+            {locale === "id" ? "Lewati ke konten utama" : "Skip to main content"}
+          </a>
           <Header locale={locale} dict={dict} />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
           <Footer locale={locale} dict={dict} />
           <MobileBottomNav locale={locale} dict={dict} />
           <CartDrawerLazy locale={locale} dict={dict} />

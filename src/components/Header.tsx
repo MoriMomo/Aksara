@@ -66,6 +66,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         {/* Center wordmark */}
         <Link
           href={`/${locale}`}
+          translate="no"
           className="font-serif text-xl font-medium tracking-[0.08em] text-charcoal sm:text-2xl"
         >
           LUC3NTTHINGS

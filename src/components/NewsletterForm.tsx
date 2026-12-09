@@ -39,6 +39,9 @@ export function NewsletterForm({ dict }: { dict: Dictionary["newsletter"] }) {
         <input
           type="email"
           name="EMAIL"
+          autoComplete="email"
+          spellCheck={false}
+          aria-label={dict.placeholder}
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -53,12 +56,14 @@ export function NewsletterForm({ dict }: { dict: Dictionary["newsletter"] }) {
         </button>
       </form>
 
-      {status === "sent" && (
-        <p className="mt-3 text-sm text-sand">{dict.thanks}</p>
-      )}
-      {status === "unavailable" && (
-        <p className="mt-3 text-sm text-sand/85">{dict.unavailable}</p>
-      )}
+      <div aria-live="polite">
+        {status === "sent" && (
+          <p className="mt-3 text-sm text-sand">{dict.thanks}</p>
+        )}
+        {status === "unavailable" && (
+          <p className="mt-3 text-sm text-sand/85">{dict.unavailable}</p>
+        )}
+      </div>
     </div>
   );
 }

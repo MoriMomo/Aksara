@@ -85,15 +85,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </HeroEntrance>
 
-      {/* Brand values */}
+      {/* Brand values — architectural rule-divided band */}
       <section className="border-b border-charcoal/10 bg-bone">
-        <ScrollStagger className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3 lg:px-10 lg:py-20">
+        <ScrollStagger className="mx-auto grid max-w-7xl divide-y divide-charcoal/10 px-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
           {dict.home.values.map((val) => (
-            <div key={val.title} data-stagger-item>
+            <div
+              key={val.title}
+              data-stagger-item
+              className="py-10 first:pt-12 last:pb-12 md:px-8 md:py-16 md:first:pl-0 md:last:pr-0"
+            >
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 {val.title}
               </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-taupe">
+              <p className="mt-2.5 max-w-sm text-base leading-relaxed text-taupe">
                 {val.body}
               </p>
             </div>
@@ -101,10 +105,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </ScrollStagger>
       </section>
 
-      {/* Featured collection */}
+      {/* Featured collection — staggered asymmetric gallery rhythm */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
-        <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] sm:text-4xl">
+        <ScrollReveal className="flex flex-col justify-between gap-6 border-b border-charcoal/10 pb-8 sm:flex-row sm:items-end">
+          <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] sm:text-5xl">
             {dict.home.featuredTitle}
           </h2>
           <Link
@@ -115,9 +119,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </Link>
         </ScrollReveal>
 
-        <ScrollStagger className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <ScrollStagger className="mt-14 grid gap-x-12 gap-y-16 md:grid-cols-2">
           {products.map((product) => (
-            <div key={product.slug} data-stagger-item>
+            <div key={product.slug} data-stagger-item className="md:even:mt-16">
               <ProductCard product={product} locale={locale} dict={dict.shop} />
             </div>
           ))}

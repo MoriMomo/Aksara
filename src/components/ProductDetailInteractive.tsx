@@ -66,6 +66,7 @@ export function ProductDetailInteractive({
           <button
             type="button"
             onClick={() => setView("photos")}
+            aria-pressed={view === "photos"}
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors duration-150 ${
               view === "photos"
                 ? "bg-charcoal text-bone"
@@ -78,6 +79,7 @@ export function ProductDetailInteractive({
           <button
             type="button"
             onClick={() => setView("3d")}
+            aria-pressed={view === "3d"}
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors duration-150 ${
               view === "3d"
                 ? "bg-charcoal text-bone"
