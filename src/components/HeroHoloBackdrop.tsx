@@ -24,13 +24,14 @@ export function HeroHoloBackdrop() {
         sheen={0.55}
         grain={0.05}
         speed={0.35}
-        fade={0.3}
-        opacity={0.34}
+        fade={0.35}
+        opacity={0.22}
         dpr={1.5}
         intro
         mouseInteraction
         flipOnClick
       />
+      <div className="absolute inset-0 bg-charcoal/45" aria-hidden="true" />
     </div>
   );
 }

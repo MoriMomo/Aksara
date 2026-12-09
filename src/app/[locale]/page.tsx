@@ -44,25 +44,25 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <HeroHoloBackdrop />
 
           <div className="relative z-10">
-            <p data-hero-item className="eyebrow text-sand/85">
+            <p data-hero-item className="eyebrow text-sand">
               {dict.hero.eyebrow}
             </p>
             <h1
               data-hero-item
-              className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:mt-4 lg:text-6xl"
+              className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-bone sm:text-5xl lg:mt-4 lg:text-6xl"
             >
               {dict.hero.title}
             </h1>
             <p
               data-hero-item
-              className="mt-4 max-w-lg text-base leading-relaxed text-sand/90 lg:mt-6"
+              className="mt-4 max-w-lg text-base leading-relaxed text-sand/95 lg:mt-6"
             >
               {dict.hero.subtitle}
             </p>
             <div data-hero-item className="mt-7 lg:mt-10">
               <Link
                 href={`/${locale}/shop`}
-                className="btn w-full border-sand/65 bg-charcoal/50 text-bone backdrop-blur-[2px] hover:border-bone hover:bg-bone hover:text-charcoal sm:w-auto"
+                className="btn w-full border-bone bg-bone text-charcoal hover:border-sand hover:bg-sand hover:text-charcoal sm:w-auto"
               >
                 {dict.hero.cta}
               </Link>
