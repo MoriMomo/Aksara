@@ -7,8 +7,13 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildPageMetadata } from "@/lib/seo";
 import { products } from "@/content/products";
 import { ProductCard } from "@/components/ProductCard";
-import { HeroEntrance, ScrollReveal, ScrollStagger } from "@/components/Motion";
-import HoloMosaic from "@/components/HoloMosaic";
+import {
+  HeroEntrance,
+  ScrollParallax,
+  ScrollReveal,
+  ScrollStagger,
+} from "@/components/Motion";
+import { HeroHoloBackdrop } from "@/components/HeroHoloBackdrop";
 
 export async function generateMetadata({
   params,
@@ -36,30 +41,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Hero — visual-first on mobile, 50/50 split on desktop */}
       <HeroEntrance className="grid bg-charcoal text-bone lg:min-h-[calc(100vh-4rem)] lg:grid-cols-12">
         <div className="relative flex flex-col justify-center overflow-hidden px-6 py-10 lg:col-span-6 lg:px-14 lg:py-24">
-          <div className="pointer-events-none absolute inset-0">
-            <HoloMosaic
-              color="#1b1814"
-              metalColor="#c8a97e"
-              spectrum="warm"
-              tileSize={1.2}
-              gap={0.08}
-              scatter={0.25}
-              tilt={0.28}
-              saturation={0.14}
-              intensity={0.9}
-              ripple={0.45}
-              glitter={0.16}
-              sheen={0.55}
-              grain={0.05}
-              speed={0.35}
-              fade={0.3}
-              opacity={0.34}
-              dpr={1.5}
-              intro
-              mouseInteraction
-              flipOnClick
-            />
-          </div>
+          <HeroHoloBackdrop />
 
           <div className="relative z-10">
             <p data-hero-item className="eyebrow text-sand/85">
@@ -122,12 +104,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured collection */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
         <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="eyebrow">{dict.home.featuredEyebrow}</p>
-            <h2 className="mt-2 font-serif text-3xl font-medium tracking-[-0.01em] sm:text-4xl">
-              {dict.home.featuredTitle}
-            </h2>
-          </div>
+          <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] sm:text-4xl">
+            {dict.home.featuredTitle}
+          </h2>
           <Link
             href={`/${locale}/shop`}
             className="text-sm font-medium text-charcoal underline decoration-charcoal/35 underline-offset-4 transition-colors duration-150 hover:text-clay hover:decoration-clay"
@@ -148,8 +127,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Craftsmanship editorial split */}
       <section className="border-t border-charcoal/10 bg-sand/65">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <ScrollReveal className="grid grid-cols-2 gap-4 lg:col-span-7">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand">
+          <div className="grid grid-cols-2 gap-4 lg:col-span-7">
+            <ScrollParallax
+              offset={-14}
+              className="relative aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand"
+            >
               <Image
                 src="/images/orlo-chair/dscf3922.webp"
                 alt="Orlo leather strap and brass buckle detail"
@@ -157,8 +139,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 sizes="(max-width: 1024px) 50vw, 30vw"
                 className="object-cover"
               />
-            </div>
-            <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand">
+            </ScrollParallax>
+            <ScrollParallax
+              offset={14}
+              className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[12px] border border-charcoal/8 bg-sand"
+            >
               <Image
                 src="/images/akarsa-chair/detail.webp"
                 alt="Akarsa hand-bound rattan joints"
@@ -166,8 +151,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 sizes="(max-width: 1024px) 50vw, 30vw"
                 className="object-cover mix-blend-multiply"
               />
-            </div>
-          </ScrollReveal>
+            </ScrollParallax>
+          </div>
 
           <ScrollReveal delay={0.08} className="lg:col-span-5 lg:pl-6">
             <p className="eyebrow">{dict.home.craftEyebrow}</p>
@@ -189,8 +174,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Custom order banner */}
       <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-28">
         <ScrollReveal>
-          <p className="eyebrow">{dict.home.customEyebrow}</p>
-          <h2 className="mt-3 font-serif text-3xl font-medium tracking-[-0.01em] sm:text-5xl">
+          <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] sm:text-5xl">
             {dict.home.customTitle}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-taupe">

@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/CartDrawer";
+import { CartDrawerLazy } from "@/components/CartDrawerLazy";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const newsreader = Newsreader({
@@ -88,7 +88,7 @@ export default async function LocaleLayout({
           <main className="flex-1">{children}</main>
           <Footer locale={locale} dict={dict} />
           <MobileBottomNav locale={locale} dict={dict} />
-          <CartDrawer locale={locale} dict={dict} />
+          <CartDrawerLazy locale={locale} dict={dict} />
         </CartProvider>
       </body>
     </html>

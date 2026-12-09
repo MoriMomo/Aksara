@@ -2,7 +2,13 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  OrbitControls,
+} from "@react-three/drei";
+import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { FurnitureModel } from "./FurnitureModels";
@@ -103,14 +109,16 @@ export default function Product3DScene({
             antialias: gpuTier !== "low",
             alpha: true,
             powerPreference: "high-performance",
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.05,
           }}
           style={{ background: "transparent" }}
         >
           <Suspense fallback={null}>
-            <ambientLight intensity={0.75} />
+            <hemisphereLight args={["#fffaf0", "#cfc5b4", 0.65]} />
             <directionalLight
               position={[4, 6, 4]}
-              intensity={1.25}
+              intensity={1.15}
               color="#fff8ee"
             />
             <directionalLight
@@ -118,7 +126,24 @@ export default function Product3DScene({
               intensity={0.45}
               color="#f3ece2"
             />
-            <directionalLight position={[0, -2, 3]} intensity={0.2} />
+            <Environment resolution={64}>
+              <Lightformer
+                form="rect"
+                intensity={1.6}
+                color="#fff6e8"
+                position={[0, 4, 3]}
+                scale={[6, 3, 1]}
+                target={[0, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={0.9}
+                color="#efe6d8"
+                position={[-4, 2, -2]}
+                scale={[4, 3, 1]}
+                target={[0, 0, 0]}
+              />
+            </Environment>
 
             <FurnitureModel
               slug={slug}

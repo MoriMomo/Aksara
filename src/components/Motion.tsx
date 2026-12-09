@@ -156,3 +156,48 @@ export function ScrollStagger({
     </div>
   );
 }
+
+/** Smooth scroll-scrubbed vertical offset for editorial photography. */
+export function ScrollParallax({
+  children,
+  className = "",
+  offset = -16,
+}: {
+  children: ReactNode;
+  className?: string;
+  offset?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { y: -offset },
+        {
+          y: offset,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        },
+      );
+    }, ref);
+
+    return () => ctx.revert();
+  }, [offset]);
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}

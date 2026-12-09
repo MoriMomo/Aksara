@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useMemo,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -67,7 +68,7 @@ function parseCart(raw: string): CartItem[] {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const items = parseCart(raw);
+  const items = useMemo(() => parseCart(raw), [raw]);
   const [isOpen, setIsOpen] = useState(false);
 
   const addItem = (incoming: Omit<CartItem, "id">) => {
@@ -95,7 +96,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const clearCart = () => writeCart([]);
-  const totalCount = items.reduce((sum, it) => sum + it.qty, 0);
+  const totalCount = useMemo(
+    () => items.reduce((sum, it) => sum + it.qty, 0),
+    [items],
+  );
 
   return (
     <CartContext.Provider
